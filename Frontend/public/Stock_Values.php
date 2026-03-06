@@ -130,26 +130,31 @@ if ($start !== "" && $end !== "") {
     </label>
 
     <label>
-        Stock A<br/>
-        <select name="a">
-            <?php foreach ($symbols as $s) { ?>
-            <option value="<?=htmlspecialchars($s)?>" <?=($s===$a?"selected":"")?>>
-                <?=htmlspecialchars($s)?>
-            </option>
-            <?php } ?>
-        </select>
-        </label>
-
-        <label>
-        Stock B<br/>
-        <select name="b">
-            <?php foreach ($symbols as $s) { ?>
-            <option value="<?=htmlspecialchars($s)?>" <?=($s===$b?"selected":"")?>>
-                <?=htmlspecialchars($s)?>
-            </option>
-            <?php } ?>
-        </select>
+      Stock A<br/>
+      <select name="a">
+        <?php foreach ($symbols as $s) { ?>
+          <option value="<?=htmlspecialchars($s)?>" <?=($s===$a?"selected":"")?>>
+            <?=htmlspecialchars($s)?>
+          </option>
+        <?php } ?>
+      </select>
     </label>
+
+    <label>
+      Stock B<br/>
+      <select name="b">
+        <?php foreach ($symbols as $s) { ?>
+          <option value="<?=htmlspecialchars($s)?>" <?=($s===$b?"selected":"")?>>
+            <?=htmlspecialchars($s)?>
+          </option>
+        <?php } ?>
+      </select>
+    </label>
+
+    <div style="display:flex; gap:10px; align-items:end;">
+      <button type="button" onclick="window.location.href='index.php'">Back</button>
+      <button type="button" onclick="window.location.href='Stock_Values.php'">Reset</button>
+    </div>
 
     <noscript style="margin-left:12px;color:#666;">(Enable JavaScript to auto-update)</noscript>
   </form>

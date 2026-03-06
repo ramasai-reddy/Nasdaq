@@ -181,6 +181,11 @@ if ($start && $end) {
       <?php } ?>
     </div>
 
+    <div style="display:flex; gap:10px; align-items:flex-start;">
+      <button type="button" onclick="window.location.href='index.php'">Back</button>
+      <button type="button" onclick="window.location.href='Portfolio_Calculator.php'">Reset</button>
+    </div>
+
     <noscript style="margin-left:12px;color:#666;">(Enable JavaScript to auto-update)</noscript>
   </form>
 
