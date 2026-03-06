@@ -1,0 +1,7 @@
+services:
+  php-frontend:
+    build: .
+    container_name: nasdaq-php-frontend
+    ports:
+      - "8000:80"
+    restart: unless-stopped

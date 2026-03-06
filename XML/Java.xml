@@ -1,0 +1,27 @@
+<mxfile host="app.diagrams.net" modified="2026-02-04T00:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" type="device">
+  <diagram id="b1flow" name="Backend #1 (Java) - 7/14/30 Day Performance">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Input -->
+        <mxCell id="in1" value="stock_prices.csv&#xa;(1 year price history)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="330" y="40" width="440" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Group -->
+        <mxCell id="step1" value="Group by Stock&#xa;(symbol / id)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="380" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Sort -->
+        <mxCell id="step2" value="Sort by Date&#xa;(trading days only:&#xa;missing weekdays/holidays not present)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;strokeWidth=2;spacingLeft=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="310" y="280" width="480" height="110" as="geometry"/>
+        </mxCell>

@@ -1,0 +1,1 @@
+SOURCE /docker-entrypoint-initdb.d/init/01_schema_and_load.sql;

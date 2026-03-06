@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net" modified="2026-02-04T00:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" type="device">
+  <diagram id="arch1" name="Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- CSV Input Files -->
+        <mxCell id="csv" value="CSV Input Files&#xa;stock_prices.csv&#xa;stock_identifiers.csv"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="340" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend #1 -->
+        <mxCell id="b1" value="Backend #1&#xa;Java&#xa;Performance"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="120" y="230" width="220" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend #2 -->
+        <mxCell id="b2" value="Backend #2&#xa;MySQL + Python&#xa;Monthly Avg"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="440" y="230" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Frontend -->
+        <mxCell id="fe" value="Frontend (PHP)&#xa;Charts + Forms&#xa;Chart.js"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="760" y="230" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- CSV Output 7/14/30 -->
+        <mxCell id="out1" value="CSV Output&#xa;7/14/30 day"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="120" y="420" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- CSV Output Monthly Avg -->
+        <mxCell id="out2" value="CSV Output&#xa;Monthly Avg"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="450" y="420" width="220" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Browser (User) -->
+        <mxCell id="user" value="Browser (User)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="800" y="430" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Connector from CSV to split point -->
+        <mxCell id="e1" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="csv" target="b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- CSV -> Backend #1 (edge) -->
+        <mxCell id="e2" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="csv" target="b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- CSV -> Frontend (edge) -->
+        <mxCell id="e3" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="csv" target="fe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend #1 -> CSV Output 7/14/30 -->
+        <mxCell id="e4" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="b1" target="out1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend #2 -> CSV Output Monthly Avg -->
+        <mxCell id="e5" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="b2" target="out2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Frontend -> Browser -->
+        <mxCell id="e6" value="" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="fe" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

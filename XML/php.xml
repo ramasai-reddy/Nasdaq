@@ -1,0 +1,63 @@
+<mxfile host="app.diagrams.net" modified="2026-02-04T00:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" type="device">
+  <diagram id="fe1" name="Frontend Flow (PHP + Chart.js)">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- User -->
+        <mxCell id="u1" value="User updates inputs&#xa;(start / end / stocks / amount)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="350" y="40" width="400" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- HTML Form -->
+        <mxCell id="f1" value="HTML Form (GET)&#xa;Query params in URL&#xa;e.g. ?start=...&amp;end=...&amp;stocks=...&amp;amount=..."
+                style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;strokeWidth=2;spacingLeft=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="310" y="150" width="480" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- PHP Controller -->
+        <mxCell id="p1" value="PHP Controller Logic&#xa;1) Read GET params&#xa;2) Validate / default values&#xa;3) Load CSV data&#xa;4) Filter by date + stocks&#xa;5) Compute derived series (e.g., performance)&#xa;6) Build JSON for charts"
+                style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;strokeWidth=2;spacingLeft=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="260" y="300" width="580" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- Chart.js -->
+        <mxCell id="c1" value="Chart.js (Frontend)&#xa;Render line chart(s)&#xa;Auto-update on new request&#xa;(page reload or fetch)"
+                style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;strokeWidth=2;spacingLeft=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="310" y="530" width="480" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Optional: Browser UI -->
+        <mxCell id="b1" value="Browser UI&#xa;Shows chart + form"
+                style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeWidth=2;"
+                vertex="1" parent="1">
+          <mxGeometry x="350" y="690" width="400" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="submit" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="u1" target="f1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="HTTP GET request" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="f1" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="JSON data embedded / returned" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="p1" target="c1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="render" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="c1" target="b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

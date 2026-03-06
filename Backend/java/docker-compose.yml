@@ -1,0 +1,42 @@
+services:
+  # Test SMTP server (captures emails locally)
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: perf-mailhog
+    ports:
+      - "8025:8025"   # Web UI
+      - "1025:1025"   # SMTP
+
+  # Java performance calculation job
+  performance_job:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: perf-java-job
+    volumes:
+      - ./data:/data
+      - ./output:/output
+    command:
+      - "--input"
+      - "/data/stock_prices.csv"
+      - "--days"
+      - "7,14,30"
+      - "--out"
+      - "/output"
+    restart: "no"
+
+  # Email job to send generated CSVs
+  email_job:
+    build: ./mail
+    container_name: perf-email-job
+    depends_on:
+      - mailhog
+      - performance_job
+    environment:
+      SMTP_HOST: mailhog
+      SMTP_PORT: "1025"
+      FROM_EMAIL: "no-reply@example.com"
+      TO_EMAIL: "test@example.com"
+    volumes:
+      - ./output:/out
+    restart: "no"

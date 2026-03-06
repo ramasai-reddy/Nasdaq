@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    container_name: nasdaq-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: stocks
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d
+      - ./data:/var/lib/mysql-files
+    command: --local-infile=1
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    platform: linux/amd64
+    container_name: nasdaq-mailhog
+    ports:
+      - "8025:8025"   # MailHog Web UI
+      - "1025:1025"   # SMTP
+
+  monthly_avg_job:
+    build: ./job
+    platform: linux/amd64
+    container_name: nasdaq-monthly-avg-job
+    depends_on:
+      - mysql
+      - mailhog
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: stocks
+      OUTPUT_PATH: /app/output/monthly_avg_close.csv
+      SMTP_HOST: mailhog
+      SMTP_PORT: "1025"
+      FROM_EMAIL: "no-reply@example.com"
+      TO_EMAIL: "test@example.com"
+      SUBJECT: "Monthly average close prices"
+    volumes:
+      - ./output:/app/output
+    restart: "no"
+
+volumes:
+  mysql_data:
